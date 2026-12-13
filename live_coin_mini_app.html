@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101d33">
+  <title>LIVE COIN</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#0b1424;color:#f5f7fb;font-family:Arial,sans-serif}
+    .wrap{max-width:520px;margin:auto;padding:22px 16px 36px}
+    .top{display:flex;align-items:center;gap:12px;margin:8px 0 24px}
+    .logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#2b8cff,#6b5cff);display:grid;place-items:center;font-weight:900;font-size:18px}
+    h1{font-size:21px;margin:0}.sub{color:#9fb0c8;font-size:12px;margin-top:4px}
+    .card{background:#14243c;border:1px solid #263c5b;border-radius:20px;padding:20px;margin-bottom:14px}
+    .muted{color:#9fb0c8;font-size:13px}.balance{text-align:center;padding:28px 16px}
+    .amount{font-size:38px;font-weight:800;margin:12px 0 4px;letter-spacing:-1px}
+    .coin{color:#69b2ff;font-size:13px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    button{border:0;border-radius:14px;padding:14px;background:#246fe5;color:white;font-size:14px;font-weight:700;width:100%;cursor:pointer}
+    button.secondary{background:#203957;color:#dceaff}
+    .task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #263c5b}
+    .task:first-of-type{border-top:0}.task button{width:auto;min-width:92px;padding:11px}
+    .note{font-size:12px;color:#93a6c0;line-height:1.5;margin-top:16px}
+    .status{font-size:12px;color:#ffc96b;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="logo">LIVE</div>
+      <div><h1>LIVE COIN</h1><div class="sub">TON · Telegram Community</div></div>
+    </header>
+    <section class="card balance">
+      <div class="muted">Sizning demo balansingiz</div>
+      <div class="amount">0</div>
+      <div class="coin">LIVE COIN</div>
+      <div class="status">Bu hozircha namoyish maketi. Haqiqiy token balansi ulanmagan.</div>
+    </section>
+    <section class="card">
+      <h2 style="font-size:17px;margin:0 0 14px">LIVE COIN imkoniyatlari</h2>
+      <div class="grid">
+        <button onclick="showInfo('Vazifalar keyingi bosqichda ulanadi.')">Vazifalar</button>
+        <button class="secondary" onclick="shareBot()">Do‘st taklif qilish</button>
+      </div>
+      <div class="note">Do‘st taklif qilish tugmasi bot havolasini ulashadi. Mukofot va balans hozircha avtomatik berilmaydi.</div>
+    </section>
+    <section class="card">
+      <h2 style="font-size:17px;margin:0 0 8px">Loyiha haqida</h2>
+      <p class="muted" style="line-height:1.6;margin:0">LIVE COIN — TON tarmog‘idagi hamjamiyat tokeni. Yangiliklar va vazifalar shu yerda e’lon qilinadi.</p>
+      <p class="note">Eslatma: token hozir Testnet’da. Testnet tokenlari haqiqiy pul qiymatiga ega emas.</p>
+    </section>
+  </main>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    function showInfo(message) {
+      if (tg && tg.showAlert) tg.showAlert(message);
+      else alert(message);
+    }
+    function shareBot() {
+      const url = 'https://t.me/Live_coin_bot';
+      const share = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent('LIVE COIN botiga qo‘shiling!');
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(share);
+      else window.open(share, '_blank');
+    }
+  </script>
+</body>
+</html>
